@@ -1,0 +1,86 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Vehicle Growth Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="p-4">
+  <div class="container">
+    <h1 class="mb-4">Vehicle Growth Dashboard (YoY & QoQ)</h1>
+
+    <!-- Filters -->
+    <form method="get" class="mb-3 row g-2 align-items-end">
+      <!-- Category filter -->
+      <div class="col-auto">
+        <label class="form-label">Category</label>
+        <select name="category" class="form-select">
+          <option value="All" {% if selected_category == "All" %}selected{% endif %}>All categories</option>
+          {% for c in categories %}
+            <option value="{{c}}" {% if selected_category == c %}selected{% endif %}>{{c}}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <!-- Manufacturer filter -->
+      <div class="col-auto">
+        <label class="form-label">Manufacturer</label>
+        <select name="manufacturer" class="form-select">
+          <option value="All" {% if selected_manufacturer == "All" %}selected{% endif %}>All manufacturers</option>
+          {% for m in manufacturers %}
+            <option value="{{m}}" {% if selected_manufacturer == m %}selected{% endif %}>{{m}}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <!-- Year filter -->
+      <div class="col-auto">
+        <label class="form-label">Year</label>
+        <select name="year" class="form-select">
+          <option value="All" {% if selected_year == "All" %}selected{% endif %}>All years</option>
+          {% for y in years %}
+            <option value="{{y}}" {% if selected_year == y %}selected{% endif %}>{{y}}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <!-- Quarter filter -->
+      <div class="col-auto">
+        <label class="form-label">Quarter</label>
+        <select name="quarter" class="form-select">
+          <option value="All" {% if selected_quarter == "All" %}selected{% endif %}>All quarters</option>
+          {% for q in quarters %}
+            <option value="{{q}}" {% if selected_quarter == q %}selected{% endif %}>{{q}}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <!-- Buttons -->
+      <div class="col-auto">
+        <button class="btn btn-primary" type="submit">Filter</button>
+      </div>
+      <div class="col-auto">
+        <a class="btn btn-secondary" href="/">Reset</a>
+      </div>
+    </form>
+
+    <!-- Charts -->
+    <div class="mb-4">
+      {{ graph_yoy | safe }}
+    </div>
+    <div class="mb-4">
+      {{ graph_qoq | safe }}
+    </div>
+
+    <!-- Info Note -->
+    <div class="alert alert-info" role="alert">
+      Note: Some quarters or years may be auto-filled with zero values to ensure all periods are shown for comparison.
+    </div>
+
+    <!-- Data Table -->
+    <div class="table-responsive">
+      {{ table_html | safe }}
+    </div>
+  </div>
+</body>
+</html>
